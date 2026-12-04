@@ -1,26 +1,18 @@
 import React, { useState, useMemo } from 'react';
-import { 
-  ShieldAlert, 
-  Cpu, 
-  Lightbulb, 
-  Blinds, 
-  Grid3x3, 
-  Radar, 
-  EthernetPort, 
-  Zap, 
-  Search, 
-  CheckCircle2, 
-  AlertTriangle, 
-  Info, 
-  Sliders, 
-  Sparkles,
-  ArrowRight,
+import {
+  ShieldAlert,
+  Cpu,
+  Lightbulb,
+  Blinds,
+  Grid3x3,
+  Radar,
+  EthernetPort,
+  Zap,
+  Search,
   BookOpen,
-  Filter,
   Layers,
   HelpCircle,
-  Hash,
-  Scale
+  Scale,
 } from 'lucide-react';
 
 export type RuleCategory = 

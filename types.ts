@@ -118,7 +118,6 @@ export const DEVICE_LABELS: Record<DeviceType, string> = {
   [DeviceType.KEYPAD_FINNO_AIR]: 'Finno Air',
   [DeviceType.KEYPAD_FINNO_P]: 'Finno Pulsador',
   [DeviceType.KEYPAD_BIANNI_K]: 'Bianni Keypad',
-  [DeviceType.KEYPAD_BIANNI_P]: 'Bianni Pulsador',
   [DeviceType.KEYPAD_ION]: 'ION Keypad',
   [DeviceType.SENSOR_WIDELUX]: 'Sensor de Presença / Luminosidade WIDELUX',
   [DeviceType.SENSOR_XRAY]: 'Sensor de Temperatura / Qualidade do Ar X-RAY',
