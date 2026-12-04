@@ -124,6 +124,13 @@ export const generateSpecification = async (inputs: ProjectInputs, catalog: Prod
       typeKeywords: ['DALI', 'DL'],
       bomCategory: 'Lighting' as const
     },
+    {
+      id: '0_10V_GROUP',
+      types: [DeviceType.LIGHT_0_10V],
+      targetCategory: 'Lighting Control',
+      typeKeywords: ['0-10V', '0-10', 'ZT4', 'ZT'],
+      bomCategory: 'Lighting' as const
+    },
     // Shading
     {
       id: 'SHADE_WIRED_GROUP',
@@ -160,13 +167,6 @@ export const generateSpecification = async (inputs: ProjectInputs, catalog: Prod
       types: [DeviceType.KEYPAD_QUANTICA_K],
       targetCategory: 'Keypad',
       typeKeywords: ['Quantica K', 'Quantica Keypad', 'RQR-K'],
-      bomCategory: 'User Interface' as const
-    },
-    {
-      id: 'KEYPAD_QL_GROUP',
-      types: [DeviceType.KEYPAD_QUANTICA_L],
-      targetCategory: 'Keypad',
-      typeKeywords: ['Quantica L', 'Quantica Keypad Lite', 'RQR-L'],
       bomCategory: 'User Interface' as const
     },
     {
@@ -680,6 +680,7 @@ export const generateSpecification = async (inputs: ProjectInputs, catalog: Prod
   const categoryCounts = {
       lighting: (activeCounts[DeviceType.LIGHT_ONOFF] || 0) + 
                 (activeCounts[DeviceType.LIGHT_DIMMER] || 0) + 
+                (activeCounts[DeviceType.LIGHT_0_10V] || 0) + 
                 (activeCounts[DeviceType.LIGHT_PWM] || 0) + 
                 (activeCounts[DeviceType.LIGHT_DALI] || 0),
       shading: (activeCounts[DeviceType.SHADE_WIRED] || 0) + 
@@ -687,7 +688,6 @@ export const generateSpecification = async (inputs: ProjectInputs, catalog: Prod
       climate: (activeCounts[DeviceType.CLIMATE_IR] || 0) + 
                (activeCounts[DeviceType.CLIMATE_VRV] || 0),
       keypads: (activeCounts[DeviceType.KEYPAD_QUANTICA_K] || 0) +
-               (activeCounts[DeviceType.KEYPAD_QUANTICA_L] || 0) +
                (activeCounts[DeviceType.KEYPAD_QUANTICA_P] || 0) +
                (activeCounts[DeviceType.KEYPAD_QUANTICA_THERMOPAD] || 0) +
                (activeCounts[DeviceType.KEYPAD_FINNO_K] || 0) +

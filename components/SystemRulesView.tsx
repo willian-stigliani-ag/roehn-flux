@@ -125,7 +125,7 @@ export const SYSTEM_RULES: SystemRule[] = [
     severity: 'info',
     title: 'Módulos de Relé para Iluminação On/Off',
     summary: 'Dimensionamento de circuitos liga/desliga convencionais entre módulos de 12, 8 e 4 canais.',
-    description: 'Cada módulo de relé DIN consome 1 endereço RNET, 6 unidades de energia lógica LPower e 0.6 unidades de NPower. Módulos de 12 e 8 canais (RDP-RL12 e RDP-RL8) fornecem 5 portas PNET para conexão de periféricos.',
+    description: 'Cada módulo de relé DIN consome 1 endereço RNET e energia lógica LPower (6W para RDP-RL12, 5W para RDP-RL8 e 3W para RDP-RL4). Módulos de 12 e 8 canais (RDP-RL12 e RDP-RL8) fornecem 5 portas PNET para conexão de periféricos.',
     formula: 'Alocação Best-Fit entre RDP-RL12 (12 ch), RDP-RL8 (8 ch) e RDP-RL4 (4 ch)',
     involvedHardware: ['RDP-RL12', 'RDP-RL8', 'RDP-RL4']
   },
@@ -136,7 +136,7 @@ export const SYSTEM_RULES: SystemRule[] = [
     severity: 'info',
     title: 'Módulos Dimmer Universal (Dimerizáveis)',
     summary: 'Dimensionamento de circuitos dimerizáveis entre módulos de 8 e 4 canais.',
-    description: 'Cada módulo dimmer DIN consome 1 endereço RNET, 2 unidades de energia lógica LPower e 0.6 unidades de NPower. O modelo RDP-DIM8 fornece 5 portas PNET.',
+    description: 'Cada módulo dimmer DIN consome 1 endereço RNET e energia lógica LPower (6W para RDP-DIM8 e 3W para RDP-DIM4). O modelo RDP-DIM8 fornece 5 portas PNET.',
     formula: 'Alocação Best-Fit entre RDP-DIM8 (8 ch) e RDP-DIM4 (4 ch)',
     involvedHardware: ['RDP-DIM8', 'RDP-DIM4']
   },
@@ -147,7 +147,7 @@ export const SYSTEM_RULES: SystemRule[] = [
     severity: 'info',
     title: 'Módulos PWM para Fitas LED 12V/24V',
     summary: 'Controle de fitas LED monocromáticas, branco dinâmico ou RGB/RGBW em módulos centrais e remotos.',
-    description: 'Dimensionamento otimizado entre o módulo de trilho DIN RDP-PWM6 (6 canais) e o módulo remoto RRM-PWM4 (4 canais). Cada módulo consome 1 endereço RNET e 0.6 NPower.',
+    description: 'Dimensionamento otimizado entre o módulo de trilho DIN RDP-PWM6 (6 canais) e o módulo remoto RRM-PWM4 (4 canais). Cada módulo consome 1 endereço RNET e 1W de NPower.',
     formula: 'Alocação Best-Fit entre RDP-PWM6 (6 canais) e RRM-PWM4 (4 canais)',
     involvedHardware: ['RDP-PWM6', 'RRM-PWM4']
   },
@@ -158,9 +158,20 @@ export const SYSTEM_RULES: SystemRule[] = [
     severity: 'info',
     title: 'Interface DALI de 2 Universos (128 Endereços)',
     summary: 'Gateway de integração para reatores e drivers DALI em até 2 universos independentes.',
-    description: 'Cada interface RDP-DL2 suporta até 128 endereços DALI (64 por canal/universo). Consome 1 endereço RNET no barramento ROEHN, 5 LPower e 0.6 NPower.',
+    description: 'Cada interface RDP-DL2 suporta até 128 endereços DALI (64 por canal/universo). Consome 1 endereço RNET no barramento ROEHN e 10W de LPower.',
     formula: 'Qtd Interfaces DALI = Math.ceil(Circuitos DALI / 128)',
     involvedHardware: ['RDP-DL2']
+  },
+  {
+    id: 'LGT-05',
+    category: 'Iluminação',
+    type: 'Dimensionamento',
+    severity: 'info',
+    title: 'Módulo de Iluminação 0-10V (RDP-ZT4)',
+    summary: 'Controle e dimerização analógica 0-10V de 4 canais independentes.',
+    description: 'Cada módulo RDP-ZT4 atende até 4 circuitos 0-10V. Consome 1 endereço RNET e 2W de LPower no barramento.',
+    formula: 'Qtd Módulos 0-10V = Math.ceil(Circuitos 0-10V / 4)',
+    involvedHardware: ['RDP-ZT4']
   },
 
   // 4. Persianas & Climatização
@@ -171,7 +182,7 @@ export const SYSTEM_RULES: SystemRule[] = [
     severity: 'info',
     title: 'Motores de Persianas Cabeadas (Trilho DIN)',
     summary: 'Controle de motores AC de 4 fios com intertravamento elétrico em módulos de 4 e 2 motores.',
-    description: 'Cada módulo controlador comanda persianas rolô, cortinas ou venezianas motorizadas. Consome 1 endereço RNET, 4.2 LPower e 0.6 NPower. O modelo RDP-LX4 provê 5 portas PNET.',
+    description: 'Cada módulo controlador comanda persianas rolô, cortinas ou venezianas motorizadas. Consome 1 endereço RNET e energia LPower (5W para RDP-LX4 e 3W para RDP-LX2). O modelo RDP-LX4 provê 5 portas PNET.',
     formula: 'Alocação Best-Fit entre RDP-LX4 (4 motores) e RDP-LX2 (2 motores)',
     involvedHardware: ['RDP-LX4', 'RDP-LX2']
   },
@@ -182,7 +193,7 @@ export const SYSTEM_RULES: SystemRule[] = [
     severity: 'info',
     title: 'Gateway RF para Persianas sem Fio',
     summary: 'Comunicação sem fio com motores com receptor RF integrado (até 32 canais por gateway).',
-    description: 'O módulo RRM-GTW emite comandos de rádio para até 32 persianas sem fio. Consome 1 endereço RNET e 0.6 NPower.',
+    description: 'O módulo RRM-GTW emite comandos de rádio para até 32 persianas sem fio. Consome 1 endereço RNET e 1W de NPower.',
     formula: 'Qtd Gateways RF = Math.ceil(Persianas sem Fio / 32)',
     involvedHardware: ['RRM-GTW']
   },
@@ -193,7 +204,7 @@ export const SYSTEM_RULES: SystemRule[] = [
     severity: 'info',
     title: 'Emissor IR Dedicado por Split (Linha de Visada)',
     summary: '1 emissor infravermelho RRM-SA1 por evaporadora Split de ar-condicionado.',
-    description: 'Devido à natureza óptica do sinal infravermelho (necessidade de visada direta sem obstáculos), cada equipamento split requer seu próprio emissor RRM-SA1. Cada um consome 1 endereço RNET e 0.6 NPower.',
+    description: 'Devido à natureza óptica do sinal infravermelho (necessidade de visada direta sem obstáculos), cada equipamento split requer seu próprio emissor RRM-SA1. Cada um consome 1 endereço RNET e 1W de NPower.',
     formula: 'Qtd Emissores IR = 1 × Qtd Splits IR',
     involvedHardware: ['RRM-SA1']
   },
@@ -204,7 +215,7 @@ export const SYSTEM_RULES: SystemRule[] = [
     severity: 'info',
     title: 'Gateway Central VRV/VRF (32 Zonas)',
     summary: 'Integração bidirecional direta com barramentos de fabricantes VRF/VRV para até 32 evaporadoras.',
-    description: 'O gateway RDP-DK32 conecta-se ao barramento de controle dos sistemas VRV/VRF para leitura de status e envio de comandos de temperatura, modo e ventilação. Consome 1 endereço RNET e 0.6 NPower.',
+    description: 'O gateway RDP-DK32 conecta-se ao barramento de controle dos sistemas VRV/VRF para leitura de status e envio de comandos de temperatura, modo e ventilação. Consome 1 endereço RNET e 2W de NPower.',
     formula: 'Qtd Gateways VRF = Math.ceil(Zonas VRF / 32)',
     involvedHardware: ['RDP-DK32']
   },
@@ -217,7 +228,7 @@ export const SYSTEM_RULES: SystemRule[] = [
     severity: 'warning',
     title: 'Antenas Receptoras para Keypads Finno Air',
     summary: 'Cada antena receptora RFN-AIR-RX conecta até 16 keypads sem fio Finno Air.',
-    description: 'Os keypads Finno Air operam sem fio e comunicam-se com o barramento do sistema através de antenas receptoras RFN-AIR-RX. O sistema calcula automaticamente a quantidade necessária de antenas receptoras. Cada antena consome 1 endereço RNET e 0.6 unidades de NPower.',
+    description: 'Os keypads Finno Air operam sem fio e comunicam-se com o barramento do sistema através de antenas receptoras RFN-AIR-RX. O sistema calcula automaticamente a quantidade necessária de antenas receptoras. Cada antena consome 1 endereço RNET e 1W de NPower.',
     formula: 'Antenas Receptoras = Math.ceil(finnoAirCount / 16)',
     involvedHardware: ['RFN-AIR', 'RFN-AIR-RX'],
     example: '1 a 16 keypads Finno Air = 1x RFN-AIR-RX; 17 a 32 keypads Finno Air = 2x RFN-AIR-RX.'
@@ -252,8 +263,8 @@ export const SYSTEM_RULES: SystemRule[] = [
     severity: 'info',
     title: 'Consumo de Potência de Barramento dos Keypads (NPower)',
     summary: 'Teclados RNET consomem energia do barramento proporcionalmente aos seus recursos visuais.',
-    description: 'Teclados multifunção com retroiluminação RGB consomem 1.8 NPower (RQR-K, RFN-K, RBN-K); teclados compactos consomem 1.2 NPower (RIS-K); teclados simplificados Lite consomem 0.6 NPower (RQR-L).',
-    involvedHardware: ['RQR-K', 'RQR-L', 'RFN-K', 'RBN-K', 'RIS-K']
+    description: 'Teclados multifunção com retroiluminação RGB e pulsadores consomem 2W de NPower (RQR-K, RQR-T2, RFK, RFP, RBX, RIS).',
+    involvedHardware: ['RQR-K', 'RQR-T2', 'RFK', 'RFP', 'RBX', 'RIS']
   },
 
   // 6. Sensores
@@ -264,8 +275,8 @@ export const SYSTEM_RULES: SystemRule[] = [
     severity: 'info',
     title: 'Sensores Inteligentes em Barramento RNET (WIDELUX & X-RAY)',
     summary: 'Sensores de presença/luz e temperatura/qualidade do ar operam diretamente no barramento RNET.',
-    description: 'Cada sensor inteligente consome 1 endereço RNET no sistema e 0.4 unidades de potência de rede NPower.',
-    formula: 'Consumo: 1 endereço RNET + 0.4 NPower por sensor',
+    description: 'Cada sensor inteligente consome 1 endereço RNET no sistema e 1W de potência de rede NPower.',
+    formula: 'Consumo: 1 endereço RNET + 1W NPower por sensor',
     involvedHardware: ['WIDELUX', 'X-RAY']
   },
   {
@@ -275,8 +286,8 @@ export const SYSTEM_RULES: SystemRule[] = [
     severity: 'info',
     title: 'Sensor de Movimento NANO via Porta PNET',
     summary: 'Sensor de movimento simples que consome 1 porta PNET e zero endereços RNET.',
-    description: 'O sensor NANO foi projetado para ligação simples em portas PNET de módulos do sistema (como relés ou dimmers), economizando endereços RNET para outros componentes do projeto.',
-    formula: 'Consumo: 1 porta PNET + 0 endereços RNET por sensor NANO',
+    description: 'O sensor NANO foi projetado para ligação simples em portas PNET de módulos do sistema (como relés ou dimmers), consumindo 1 porta PNET e 1W de NPower.',
+    formula: 'Consumo: 1 porta PNET + 1W NPower por sensor NANO',
     involvedHardware: ['NANO']
   },
 
@@ -335,7 +346,7 @@ export const SYSTEM_RULES: SystemRule[] = [
     severity: 'info',
     title: 'Balanço de Energia Lógica dos Módulos (LPower)',
     summary: 'Suprimento de energia lógica para os circuitos internos dos módulos de trilho DIN.',
-    description: 'Totaliza o consumo LPower interno dos módulos DIN (Relés consomem 6, Dimmers 2, DALI 5, Persianas 4.2). Se a demanda LPower geral superar o fornecimento disponível no barramento, fontes de alimentação de linha RDP-PWR60 (60W cada) são adicionadas até balancear o sistema.',
+    description: 'Totaliza o consumo LPower interno dos módulos DIN (Relés consomem 6W/5W/3W, Dimmers 6W/3W, DALI 10W, Persianas 5W/3W). Se a demanda LPower geral superar o fornecimento disponível no barramento, fontes de alimentação de linha RDP-PWR60 (60W cada) são adicionadas até balancear o sistema.',
     formula: 'Déficit LPower = Consumo LPower - Fornecimento LPower Geral; Fontes LPower = Math.ceil(Déficit / 60)',
     involvedHardware: ['RDP-PWR60']
   }

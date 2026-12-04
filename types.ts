@@ -3,6 +3,7 @@ export enum DeviceType {
   // Lighting
   LIGHT_ONOFF = 'LIGHT_ONOFF',
   LIGHT_DIMMER = 'LIGHT_DIMMER',
+  LIGHT_0_10V = 'LIGHT_0_10V',
   LIGHT_PWM = 'LIGHT_PWM',
   LIGHT_DALI = 'LIGHT_DALI',
   // Shades
@@ -13,7 +14,6 @@ export enum DeviceType {
   CLIMATE_VRV = 'CLIMATE_VRV',
   // Keypads / User Interfaces
   KEYPAD_QUANTICA_K = 'KEYPAD_QUANTICA_K',
-  KEYPAD_QUANTICA_L = 'KEYPAD_QUANTICA_L',
   KEYPAD_QUANTICA_P = 'KEYPAD_QUANTICA_P',
   KEYPAD_QUANTICA_THERMOPAD = 'KEYPAD_QUANTICA_THERMOPAD',
   KEYPAD_FINNO_K = 'KEYPAD_FINNO_K',
@@ -104,6 +104,7 @@ export interface SpecificationResult {
 export const DEVICE_LABELS: Record<DeviceType, string> = {
   [DeviceType.LIGHT_ONOFF]: 'Circuito Liga/Desliga',
   [DeviceType.LIGHT_DIMMER]: 'Circuito Dimmer',
+  [DeviceType.LIGHT_0_10V]: 'Circuito 0-10V',
   [DeviceType.LIGHT_PWM]: 'Circuito PWM',
   [DeviceType.LIGHT_DALI]: 'Circuito DALI',
   [DeviceType.SHADE_WIRED]: 'Persiana com Fio',
@@ -111,7 +112,6 @@ export const DEVICE_LABELS: Record<DeviceType, string> = {
   [DeviceType.CLIMATE_IR]: 'Ar-condicionado IR',
   [DeviceType.CLIMATE_VRV]: 'Ar-condicionado VRV/VRF',
   [DeviceType.KEYPAD_QUANTICA_K]: 'Quantica Keypad',
-  [DeviceType.KEYPAD_QUANTICA_L]: 'Quantica Keypad Lite',
   [DeviceType.KEYPAD_QUANTICA_P]: 'Quantica Pulsador',
   [DeviceType.KEYPAD_QUANTICA_THERMOPAD]: 'Quantica Thermopad',
   [DeviceType.KEYPAD_FINNO_K]: 'Finno Keypad',

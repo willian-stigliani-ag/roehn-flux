@@ -40,13 +40,12 @@ const CATEGORIES: ProductCategory[] = [
 const getTypesForCategory = (cat: ProductCategory): string[] => {
   switch (cat) {
     case 'Processor': return ['Processador'];
-    case 'Lighting Control': return ['Relé', 'On/Off', 'Dimer', 'PWM', 'DALI'];
+    case 'Lighting Control': return ['Relé', 'On/Off', 'Dimer', '0-10V', 'PWM', 'DALI'];
     case 'Shades Control': return ['Cabeada', 'Sem Fio'];
     case 'HVAC Control': return ['Infravermelho', 'VRV/VRF'];
     case 'Power Supply': return ['Alim. Barramento', 'Auxiliar', 'Fonte de Alimentação'];
     case 'Keypad': return [
       'Quantica Keypad', 
-      'Quantica Keypad Lite', 
       'Quantica Pulsador', 
       'Finno Keypad', 
       'Finno Air', 
@@ -74,7 +73,7 @@ const DEFAULT_NEW_PRODUCT: Product = {
   suppliesAddress: 0,
   suppliesPNETPorts: 0,
   consumesLPower: 0,
-  consumesNPower: 1.8,
+  consumesNPower: 2,
   consumesAddress: 1,
   consumesPNETPorts: 0,
   requiresDedicatedPS: false,
